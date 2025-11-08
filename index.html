@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickCopy - Photostate & Printing Services</title>
+    <style>
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: sans-serif;
+            background:  white;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: #264653;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.629);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: c;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 45px;
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .contact-info {
+            text-align: right;
+        }
+
+        .phone-number {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .open-time {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            background-color: silver;
+            color: #25D366;
+            font-size: larger;
+            font-weight: bolder;
+            transition: 0.5s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #74A4BC 0%, #264653 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23fff3e0" width="1200" height="600"/><circle fill="%23FF6B35" opacity="0.1" cx="300" cy="200" r="150"/><circle fill="%23F7931E" opacity="0.1" cx="900" cy="400" r="200"/></svg>');
+            background-size: cover;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.894);
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            margin-bottom: 15px;
+            opacity: 0.95;
+        }
+
+        .hero p {
+            font-size: 30px;
+            margin-bottom: 35px;
+            opacity: 0.9;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #264653;
+        }
+
+        .btn-primary:hover {
+            background: #f0f0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.692);
+            transition: 1s;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #264653;
+            transition: 1s;
+        }
+
+        /* Services Section */
+        .services {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-subtitle {
+            color:#264653;
+            font-weight: bold;
+            font-size: 34px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            color:  #264653;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #666;
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #74A4BC;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s;
+            border-top: 5px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.543);
+            border-top-color: #264653;
+        }
+
+        .service-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            color: #264653;
+            margin-bottom: 15px;
+            font-size: 34px;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .price-tag {
+            background: #fff3e0;
+            color:#264653;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* Price List Section */
+        .price-list {
+            background:#74A4BC;
+            color: white;
+            padding: 80px 20px;
+        }
+
+        .price-list-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .price-tables {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .price-table {
+            background:  linear-gradient(135deg, #264653 30%, #0cb3e6d1 100%);;
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .price-table h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+        }
+
+        .price-item span:first-child {
+            font-weight: 500;
+        }
+
+        .price-item span:last-child {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            border: 1px solid black;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #264653 80%, #74A4BC 100%);;
+        
+        }
+
+        .feature-icon {
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .feature-card p {
+            color: rgb(246, 240, 240);
+            line-height: 1.7;
+            font-size: larger;
+        }
+
+        /* Location & Contact */
+        .contact-section {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info-box {
+            padding: 30px;
+        }
+
+        .contact-info-box h3 {
+            color: #264653;
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            font-size: 30px;
+            color: #264653;
+            min-width: 40px;
+        }
+
+        .info-text h4 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .info-text p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .order-form {
+            background:  linear-gradient(135deg, #264653 0%, #74A4BC 100%);;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.52);
+        }
+
+        .order-form h3 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #264653;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background:  #264653;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .success-message {
+            display: none;
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: #264653;
+            color: white;
+            padding: 50px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: large;
+            font-weight: 600;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            line-height: 1.6;
+            font-size: larger;
+        }
+
+        .footer-section a:hover {
+            color: white;
+            font-size: larger;
+            font-weight: bolder;
+        }
+
+        .footer-section h3:hover{
+            font-size: larger;
+            font-weight: 900;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid white;
+            color: #999;
+            font-size: larger;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .hero-subtitle {
+                font-size: 20px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .header-right {
+                flex-direction: column;
+                margin-top: 15px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .contact-info {
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📄</div>
+                <div class="logo-text">
+                    <h1>Ali Abbas Photo State</h1>
+                    <p>Professional Photostate & Printing Services</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="contact-info">
+                    <div class="phone-number">📞 +92 3283617636</div>
+                    <div class="open-time">Open: Mon-Sat, 8 AM - 10 PM</div>
+                </div>
+                <a href="https://wa.me/+923283617636?text=Hi%2C%20Let%27s%20discuss%20work." class="whatsapp-btn" target="_blank">
+                    💬 WhatsApp Order
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>Fast & Affordable Photostate Services</h2>
+        <p class="hero-subtitle">تیز اور سستی فوٹو اسٹیٹ سروس</p>
+        <p>Black & White | Color Copies | Scanning | Printing | Lamination | Binding</p>
+        <div class="cta-buttons">
+            <a href="#order" class="btn btn-primary">Place Order Now</a>
+            <a href="#services" class="btn btn-secondary">View Services</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <div class="section-subtitle">Our Services</div>
+            <h2 class="section-title">Complete Printing Solutions</h2>
+            <p class="section-description">We provide high-quality photostate, printing, and document services at the best prices</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">📋</div>
+                <h3>Photocopying</h3>
+                <p>Black & white and color photocopies with crystal clear quality. Single and double-sided options available.</p>
+                <div class="price-tag">Starting from Rs. 2/page</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🖨</div>
+                <h3>Document Printing</h3>
+                <p>Print your documents, assignments, reports, and presentations in high quality on various paper sizes.</p>
+                <div class="price-tag">From Rs. 5/page</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Color Printing</h3>
+                <p>Vibrant color printing for photos, posters, brochures, and marketing materials.</p>
+                <div class="price-tag">From Rs. 15/page</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Scanning Services</h3>
+                <p>Scan your documents, photos, and books. Get soft copies via email or WhatsApp.</p>
+                <div class="price-tag">Rs. 10/page</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💳</div>
+                <h3>Lamination</h3>
+                <p>Protect your documents with professional lamination. Available in various sizes.</p>
+                <div class="price-tag">From Rs. 20</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📚</div>
+                <h3>Binding Services</h3>
+                <h3>Spiral | Hardcover</h3>
+                <p>Professional binding for your projects, reports, theses, and books.</p>
+                <div class="price-tag">From Rs. 50</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price List Section -->
+    <section class="price-list">
+        <div class="price-list-container">
+            <div class="section-header">
+                <div class="section-subtitle" style="color: rgba(255,255,255,0.8);">Transparent Pricing</div>
+                <h2 class="section-title" style="color: white;">Our Price List</h2>
+                <p class="section-description" style="color: rgba(255,255,255,0.9);">قیمتوں کی فہرست - سستی اور معیاری</p>
+            </div>
+
+            <div class="price-tables">
+                <div class="price-table">
+                    <h3>📋 Photocopying</h3>
+                    <div class="price-item">
+                        <span>B&W Single Side</span>
+                        <span>Rs. 2</span>
+                    </div>
+                    <div class="price-item">
+                        <span>B&W Double Side</span>
+                        <span>Rs. 3</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Color Single Side</span>
+                        <span>Rs. 15</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Color Double Side</span>
+                        <span>Rs. 25</span>
+                    </div>
+                </div>
+
+                <div class="price-table">
+                    <h3>🖨 Printing</h3>
+                    <div class="price-item">
+                        <span>B&W A4 Print</span>
+                        <span>Rs. 5</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Color A4 Print</span>
+                        <span>Rs. 20</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Photo Print 4x6</span>
+                        <span>Rs. 25</span>
+                    </div>
+                    <div class="price-item">
+                        <span>A3 Color Print</span>
+                        <span>Rs. 50</span>
+                    </div>
+                </div>
+
+                <div class="price-table">
+                    <h3>🔧 Other Services</h3>
+                    <div class="price-item">
+                        <span>Scanning per page</span>
+                        <span>Rs. 10</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Lamination A4</span>
+                        <span>Rs. 30</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Spiral Binding</span>
+                        <span>Rs. 80</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Hard Binding</span>
+                        <span>Rs. 300</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-header">
+            <div class="section-subtitle">Why Choose Us</div>
+            <h2 class="section-title">ہمیں کیوں منتخب کریں</h2>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Service</h3>
+                <p>Quick turnaround time. Most orders ready within minutes!</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💯</div>
+                <h3>High Quality</h3>
+                <p>Crystal clear prints using latest machines and premium paper</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Best Prices</h3>
+                <p>Most affordable rates in the area with no hidden charges</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👨‍💼</div>
+                <h3>Experienced Staff</h3>
+                <p>Friendly and professional team to handle all your needs</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Order Section -->
+    <section class="contact-section" id="order">
+        <div class="contact-container">
+            <div class="contact-info-box">
+                <h3>Visit Us / ہم سے رابطہ کریں</h3>
+                
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-text">
+                        <h4>Location</h4>
+                        <p>Near Gol Jamia Masjid, Barrage Colony<br>Sukkur, Sindh, Pakistan</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div class="info-text">
+                        <h4>Phone</h4>
+                        <p>03199317323<br>021-1234567</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">💬</div>
+                    <div class="info-text">
+                        <h4>WhatsApp</h4>
+                        <p>03283617636<br>24/7 Available</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">🕐</div>
+                    <div class="info-text">
+                        <h4>Working Hours</h4>
+                        <p>Monday - Saturday: 8 AM - 10 PM<br>Sunday: 10 AM - 6 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-form">
+                <h3>Quick Order Form</h3>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label>Your Name *</label>
+                        <input type="text" required placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" required placeholder="03XX-XXXXXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload File</label>
+                        <input type="file" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Service Required *</label>
+                        <select required>
+                            <option value="">Select service...</option>
+                            <option value="photocopy-bw">B&W Photocopying</option>
+                            <option value="photocopy-color">Color Photocopying</option>
+                            <option value="printing-bw">B&W Printing</option>
+                            <option value="printing-color">Color Printing</option>
+                            <option value="scanning">Scanning</option>
+                            <option value="lamination">Lamination</option>
+                            <option value="binding">Binding (Spiral/Hard)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Number of Pages</label>
+                        <input type="number" placeholder="e.g., 50">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Additional Details</label>
+                        <textarea placeholder="Paper size, color preferences, urgent requirements, etc."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Order</button>
+                </form>
+
+                <div class="success-message" id="successMessage">
+                    ✓ Order Received! We'll contact you shortly. شکریہ!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>QuickCopy Photostate</h3>
+                <p>Your trusted partner for all printing and photostate needs since 2015. Quality service at affordable prices.</p>
+                <p style="margin-top: 15px;">تیز اور معیاری سروس</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#services">Our Services</a>
+                <a href="#order">Place Order</a>
+                <a href="#">Price List</a>
+                <a href="#">About Us</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Services</h3>
+                <a href="#">Photocopying</a>
+                <a href="#">Printing</a>
+                <a href="#">Scanning</a>
+                <a href="#">Lamination</a>
+                <a href="#">Binding</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📍 Barrage Colony, Sukkur</p>
+                <p>📞 0319-9317323</p>
+                <p>💬 WhatsApp: 0319-9317323</p>
+                <p>🕐 Mon-Sat: 8AM-10PM</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 QuickCopy Al-Shaikh Photo State Services. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+
+// Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            })
+        });
+
+        // Form submission
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+            
+            this.reset();
+            
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        });
+
+        // Animate service cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Price table animation
+        document.querySelectorAll('.price-table').forEach(table, index=> {
+            table.style.opacity = '0';
+            table.style.transform = 'scale(0.9)';
+            table.style.transition = opacity ;
+    });
+
+    </script>
+    </body>
+</html>
+      
+        
